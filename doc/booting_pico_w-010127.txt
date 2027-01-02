@@ -104,3 +104,20 @@ root@pico:~# wifi scan
   -88  yes   ATTXChY8YW                                                         
   -83  yes   ATT47CJH5z_EXT                                                     
   -70  yes   ATT3TV6WQs
+
+root@pico:~# useradd devel
+devel is user 1000 with the home /home/devel and may use the pins. su - devel starts a shell as devel; a key for SSH: sshkey add --only 'su - devel'
+
+root@pico:~# su - devel
+Welcome to PicoLinux on the Raspberry Pi Pico 2 W
+
+ * help lists the commands, man NAME explains one
+ * wifi join NAME connects to a network, passwd turns SSH on
+
+New on this board: PicoLinux 1.15  (on this board)
+• update: alone, it looks for a new version, tells what it brings, asks, and installs it. The
+  board never looks by itself.
+• Calendar, Calculator and Notes on the desktop: F1, or a click on the clock.
+• New in the store: tetris, 2048, mines, chess, chip8, adventure; ask (AI), telegram, weather,
+  rss, irc; for programs of your own, menu and table.
+  and 5 more: news
