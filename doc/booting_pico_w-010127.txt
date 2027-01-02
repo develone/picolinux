@@ -1,0 +1,106 @@
+
+picolinux-desktop.zip, picolinux.zip 	for a new board, with and without the desktop: unpack, and copy the .uf2 to the drive RP2350
+picolinux-desktop.up, picolinux.up 	for a board with PicoLinux: ssh root@pico.local update - < picolinux-desktop.up
+
+devel@pi5-80:~/Downloads/picolinux $ ls -la
+total 11736
+drwxr-xr-x 2 devel devel    4096 Jan  1 17:45 .
+drwxr-xr-x 5 devel devel    4096 Jan  1 17:40 ..
+-rw-r--r-- 1 devel devel 6593318 Jan  1 17:33 picolinux-1.15.tar.gz
+-rw-r--r-- 1 devel devel 1341714 Jan  1 17:35 picolinux-desktop.up
+-rw-r--r-- 1 devel devel 1429564 Jan  1 17:36 picolinux-desktop.zip
+-rw-r--r-- 1 devel devel 1272946 Jan  1 17:38 picolinux.up
+-rw-r--r-- 1 devel devel 1356058 Jan  1 17:39 picolinux.zip
+
+extracted picolinux-desktop.zip /tmp
+
+-rw-r--r--  1 devel devel 4063744 Jan  1 11:58 picolinux-desktop.uf2
+
+devel@pi5-80:~ $ cp /tmp/picolinux-desktop.uf2 /media/devel/RP2350/
+
+devel@pi5-80:~ $ minicom myACM0 
+
+
+Welcome to minicom 2.8
+
+OPTIONS: I18n 
+Port /dev/ttyACM0, 17:57:32
+
+Press CTRL-A Z for help on special keys
+
+: 0, 256 bytes, linear)
+Built 1 zonelists, mobility grouping off.  Total pages: 119
+mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+NR_IRQS: 1, nr_irqs: 1, preallocated irqs: 1
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 191s
+sched_clock: 32 bits at 1000kHz, resolution 1000ns, wraps every 2147483647500ns
+clocksource: rp2350-timer: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_nss
+printk: legacy console [hvc0] enabled
+Calibrating delay loop (skipped) preset value.. 99.73 BogoMIPS (lpj=498688)
+pid_max: default: 4096 minimum: 301
+Mount-cache hash table entries: 64 (order: 0, 256 bytes, linear)
+Mountpoint-cache hash table entries: 64 (order: 0, 256 bytes, linear)
+Memory: 364K/476K available (594K kernel code, 27K rwdata, 100K rodata, 61K ini)
+clocksource: Switched to clocksource rp2350-timer
+workingset: timestamp_bits=30 max_order=7 bucket_order=0
+jffs2: version 2.2. © 2001-2006 Red Hat, Inc.                                   
+romfs: ROMFS MTD (C) 2007 Red Hat, Inc.                                         
+PicoLinux, created by Andrei-Alexandru Staicu                                   
+physmap-flash 10060000.flash: physmap platform flash device: [mem 0x10060000-0x]
+physmap-flash 10155000.flash: physmap platform flash device: [mem 0x10155000-0x]
+clk: Disabling unused clocks                                                    
+VFS: Mounted root (romfs filesystem) readonly on device 31:2.                   
+Freeing unused kernel image (initmem) memory: 24K                               
+This architecture does not have kernel memory protection.                       
+Run /bin/init as init process                                                   
+romfs: Mounting image 'share' through MTD                                       
+Welcome to PicoLinux on the Raspberry Pi Pico 2 W                               
+                                                                                
+ * help lists the commands, man NAME explains one                               
+ * wifi join NAME connects to a network, passwd turns SSH on                    
+                                                                                
+New on this board: PicoLinux 1.15  (on this board)                              
+• update: alone, it looks for a new version, tells what it brings, asks, and    
+  installs it. The board never looks by itself.                                 
+• Calendar, Calculator and Notes on the desktop: F1, or a click on the clock.   
+• New in the store: tetris, 2048, mines, chess, chip8, adventure; ask (AI),     
+  telegram, weather, rss, irc; for programs of your own, menu and table.        
+  and 5 more: news                                                              
+                                                                                
+root@pico:~#
+
+root@pico:~# help
+PicoLinux 1.15. man NAME or NAME --help tells how to use a command; | > >> < &&.
+                                                                                
+Files     ls cp mv rm mkdir rmdir touch ln chmod stat find du df mount umount   
+          sync dd basename dirname readlink realpath tar gzip gunzip zcat tree  
+          mktemp truncate split mkfifo chown unzip file backup restore          
+Text      cat less more nano vi grep awk sed head tail wc sort uniq cut tr tee  
+          xargs echo printf seq yes tac rev nl fold column paste comm shuf      
+          expr strings od xxd hexdump diff cmp md5sum sha256sum sha512sum       
+          base64                                                                
+System    ps top kill killall pkill pgrep pidof free pkg news logbook store     
+          uptime uname dmesg date timedatectl hostname whoami id who last       
+          lastb stty tty lscpu lsblk nproc session bc nice groups hostnamectl   
+          env which cal time timeout watch sleep nohup su sudo adduser sh       
+          about help man clear resize reset neofetch reboot poweroff shutdown   
+          crontab mcp service logger logread                                    
+Network   wifi ip ifconfig wol ping nslookup wget curl mqtt nc serve scp ssh    
+          ssh-keygen ssh-copy-id passwd firewall sshkey web                     
+Board     gpio adc pwm pinout i2c oled uart scope led button temp peek poke     
+          img digit update selftest plot bench                                  
+Programs  cc picolyne view weblyne 
+
+usage: wifi [scan | join NAME [PASSWORD] | own NAME [PASSWORD] | on | off | for]
+Wi-Fi 
+
+root@pico:~# wifi scan                                                          
+  dBm  lock  name                                                               
+  -78  yes   SpectrumSetup-ED                                                   
+  -92  no    Tineco_6615                                                        
+  -12  yes   TMOBILE-CE06                                                       
+  -83  yes   SpectrumSetup-A2_EXT                                               
+  -88  yes   ATT47CJH5z                                                         
+  -88  yes   ATTXChY8YW                                                         
+  -83  yes   ATT47CJH5z_EXT                                                     
+  -70  yes   ATT3TV6WQs
